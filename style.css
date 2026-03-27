@@ -1,0 +1,100 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    font-family: Arial;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    position: absolute;
+    top: 30%;
+    left: 40%;
+    transform: translate(-30%, -50%);
+}
+
+h1 {
+    color: rgb(2, 2, 2);
+    font-size: 44px;
+     margin: 10px 0;
+}
+
+h2 {
+    color: rgb(2, 2, 2);
+    font-size: 34px;
+    margin-top: 25px;
+}
+
+.buttons {
+    margin-top: 50px;
+}
+
+button {
+    padding: 15px 50px;
+    font-size: 18px;
+    border: 2px solid black;
+    border-radius: 12px;
+    margin: 20px;
+    color: #ff4d6d;
+    cursor: pointer;
+
+}
+.buttons {
+    margin-top: 100px;
+    position: relative;
+    left: -120px; /* يحرك الأزرار 50px للشمال */
+}
+
+.yes {
+    background: white;
+    color: rgb(231, 82, 82)(228, 107, 107);
+}
+
+.no {
+   background: white;
+    color: rgb(231, 82, 82)(228, 107, 107);
+    position: absolute;
+}
+
+/* قلوب */
+.hearts span {
+    position: absolute;
+    bottom: -80px;
+    width: 80px;
+    height: 80px;
+    background: red;
+    transform: rotate(45deg);
+    animation: float 6s linear infinite;
+}
+
+.hearts span::before,
+.hearts span::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: red;
+    border-radius: 50%;
+}
+
+.hearts span::before {
+    top: -40px;
+    left: 0;
+}
+
+.hearts span::after {
+    left: -40px;
+    top: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-1000px) rotate(45deg);
+        opacity: 0;
+    }
+}

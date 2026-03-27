@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المفاجأة 🎁</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    background: white;
+    color: rgb(5, 5, 5);
+    overflow: hidden;
+}
+
+.container {
+    padding: 20px;
+}
+
+img {
+    width: 80%;
+    max-width: 400px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-top: 20px;
+}
+
+p {
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+/* احتفال */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: red;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉 Happy Birthday Rayan 🎉</h1>
+
+    <!-- حطي الصورة هون -->
+    <img src="final.jpg">
+
+    <!-- الرسالة -->
+    <p>
+         كان المفروض هون يكون صورتي بالخمار بس للاسف برضو هاي الشغلة ما زبطت للامانه ما بعرف اذا هلبسو لقدام او لا بس يلي بعرفو اذا ما لبستو بالوقت يلي احنا متفقين عليه هلبسو بس نخطب نطلع نشتري مع بعض <br>
+        <br>
+        بحبك كثير يكُليي<br>
+        وكل سنة وانت معي ❤️
+    </p>
+</div>
+
+<!-- موسيقى -->
+<audio id="music" loop>
+    <source src="حبيتك-فضل-شاكر.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// تشغيل الموسيقى
+document.body.addEventListener("click", () => {
+    document.getElementById("music").play();
+});
+
+// confetti 🎉
+setInterval(() => {
+    let conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(conf);
+
+    setTimeout(() => {
+        conf.remove();
+    }, 5000);
+}, 200);
+</script>
+
+</body>
+</html>

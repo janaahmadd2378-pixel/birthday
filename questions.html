@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسئلتنا 😏</title>
+
+<style>
+body {
+    margin: 0;
+    background: #fff0f5;
+    font-family: Arial;
+    text-align: center;
+}
+
+.container {
+    margin-top: 60px;
+    padding: 20px;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+#question {
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+button {
+    display: block;
+    margin: 10px auto;
+    padding: 12px;
+    width: 200px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+/* زر يهتز */
+.shake {
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 22px;
+}
+
+.next {
+    display: none;
+    margin-top: 30px;
+    background: black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>نشوف قديش بتعرفني 😏</h1>
+
+    <div id="question">السؤال هون</div>
+
+    <div id="answers"></div>
+
+    <div id="result"></div>
+
+    <button class="next" onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- صوت الغلط -->
+<audio id="wrongSound">
+    <source src="غلط.mp3" type="audio/mpeg">
+</audio>
+
+<!-- صوت الصح -->
+<audio id="correctSound">
+    <source src="صح.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const questions = [
+    {
+        q: "  تاريخ اول مره طلعنا ",
+        answers: ["27/9/2025", "7/9/2025", "17/9/2025"],
+        correct: 0
+    },
+    {
+        q: "    الاغنية يلي اعترفتلي فيها",
+        answers: ["وماله _ عمرو دياب", "   حبيتك _ فضل شاكر", " خدني من ليلي لليلك    "],
+        correct: 1
+    },
+    {
+        q: "شو أكتر شي بتحبه فيي؟",
+        answers: ["ضحكتك", "شعراتك", "كلك 😍"],
+        correct: 2
+    },
+    {
+        q: " اليوم يلي ارتبطنا في ",
+        answers: ["ثلاثاء", "اثنين", "احد"],
+        correct: 0
+    },
+    {
+        q: "شو كان لون سيارة الاوبر يلي طلعنا فيها لاول مره   😡",
+        answers: ["اسود", "سكني", " ابيض"],
+        correct: 2
+    }
+];
+
+let current = 0;
+
+function loadQuestion() {
+    document.getElementById("result").innerHTML = "";
+
+    let q = questions[current];
+    document.getElementById("question").innerText = q.q;
+
+    let answersHTML = "";
+    q.answers.forEach((a, i) => {
+        answersHTML += `<button onclick="checkAnswer(${i}, this)">${a}</button>`;
+    });
+
+    document.getElementById("answers").innerHTML = answersHTML;
+}
+
+function checkAnswer(index, btn) {
+    let q = questions[current];
+
+    if (index === q.correct) {
+        document.getElementById("correctSound").play();
+
+        document.getElementById("result").innerHTML = "😘 صحححح";
+
+        current++;
+
+        if (current < questions.length) {
+            setTimeout(loadQuestion, 1000);
+        } else {
+            document.querySelector(".next").style.display = "block";
+        }
+
+    } else {
+        document.getElementById("result").innerHTML = "😒 غلط! حاول كمان 😂";
+        document.getElementById("wrongSound").play();
+
+        // يهتز الزر
+        btn.classList.add("shake");
+        setTimeout(() => {
+            btn.classList.remove("shake");
+        }, 300);
+    }
+}
+
+function nextPage() {
+    window.location.href = "gallery.html";
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
